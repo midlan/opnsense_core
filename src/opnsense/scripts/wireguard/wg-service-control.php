@@ -70,7 +70,7 @@ function wg_start($server, $fhandle, $ifcfgflag = 'up', $reload = false)
         $reload = true;
     }
 
-    mwexecf('/usr/bin/wg syncconf %s %s', [$server->interface, $server->cnfFilename]);
+    mwexecf('env WG_ENDPOINT_RESOLUTION_RETRIES=0 RES_OPTIONS="timeout:5 attempts:1" /usr/bin/wg syncconf %s %s', [$server->interface, $server->cnfFilename]);
 
     foreach ($server->tunneladdress->getValues() as $alias) {
         $proto = strpos($alias, ':') === false ? "inet" : "inet6";

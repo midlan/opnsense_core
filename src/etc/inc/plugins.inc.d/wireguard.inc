@@ -183,7 +183,7 @@ function wireguard_sync($verbose = false)
     service_log('Synchronizing WireGuard VPN...', $verbose);
 
     foreach ($instances as $device => $config) {
-        mwexecf('/usr/bin/wg syncconf %s %s', [$device, $config]);
+        mwexecf('env WG_ENDPOINT_RESOLUTION_RETRIES=0 RES_OPTIONS="timeout:5 attempts:1" /usr/bin/wg syncconf %s %s', [$device, $config]);
     }
 
     service_log("done.\n", $verbose);

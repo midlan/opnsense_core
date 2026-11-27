@@ -70,6 +70,9 @@ for filename in glob.glob('/usr/local/etc/wireguard/*.conf'):
                     # skip if there has been a handshake recently
                     subprocess.run(
                         [
+                            'env',
+                            'WG_ENDPOINT_RESOLUTION_RETRIES=0',
+                            'RES_OPTIONS=timeout:5 attempts:1',
                             '/usr/bin/wg',
                             'set',
                             ifname,
